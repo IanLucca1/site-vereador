@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <script src="/js/dadosCookies.js"></script>
+    <script
+      async
+      src="https://www.googletagmanager.com/gtag/js?id=G-VVZPVGZQXN"
+    ></script>
+    <script>
+      gtag("js", new Date());
+      gtag("config", "G-VVZPVGZQXN", { anonymize_ip: true });
+    </script>
+
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Projeto Ajudai no bairro Pindorama, BH: atendimentos de saúde, orientação jurídica, cursos, vagas de emprego, doações e voluntariado."
+    />
+    <link rel="icon" href="/img/logo-ajudai.png" type="image/webp" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/Ajudai.css" />
+    <link rel="stylesheet" href="/css/footer.css" />
+    <title>Projeto Ajudai — Pindorama, BH</title>
+  </head>
+
+  <body>
+    <!-- Navegação fixa enxuta -->
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <a href="#inicio" class="brand">
+          <span class="brand-sigla">AJUDAI</span>
+          <span class="brand-sub">Instituto José Ferreira</span>
+        </a>
+
+        <button
+          class="menu-btn"
+          id="ajudai-menu-btn"
+          aria-label="Abrir menu"
+          aria-expanded="false"
+        >
+          &#9776;
+        </button>
+
+        <nav class="nav-links" id="ajudai-nav">
+          <a href="#atendimentos">Atendimentos</a>
+          <a href="#ajudar">Como Ajudar</a>
+          <a href="#sobre">O Projeto</a>
+          <a href="#contato">Contato</a>
+          <a href="/index.html" class="nav-voltar">Conheça o Vereador</a>
+          <a
+            href="https://wa.me/5531992868653?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20um%20atendimento%20no%20Projeto%20Ajudai."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-whats btn-sm"
+          >
+            Agendar
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- 1. HERO -->
+      <section id="inicio" class="hero">
+        <div class="container hero-grid">
+          <div class="hero-texto">
+            <span class="badge">Pindorama • Belo Horizonte/MG</span>
+            <h1>Cuidado de verdade, <span>perto de casa.</span></h1>
+            <p>
+              Saúde, bem-estar, orientação jurídica, cursos e apoio profissional
+              em um só lugar — acolhimento próximo para a comunidade sem precisar
+              atravessar a cidade.
+            </p>
+
+            <div class="hero-acoes">
+              <a
+                href="https://wa.me/5531992868653?text=Ol%C3%A1!%20Gostaria%20de%20informações%20sobre%20os%20atendimentos%20do%20Projeto%20Ajudai."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-whats"
+              >
+                Agendar pelo WhatsApp
+              </a>
+              <a href="#atendimentos" class="btn btn-outline">
+                Ver atendimentos
+              </a>
+            </div>
+
+            <p class="hero-endereco">
+              <strong>Endereço:</strong> Rua Aimara, 43 — Pindorama, Belo
+              Horizonte/MG
+            </p>
+          </div>
+
+          <div class="hero-foto">
+            <img
+              src="/img/fotos/jose.webp"
+              alt="José Ferreira, fundador do Projeto Ajudai"
+            />
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. ATENDIMENTOS + TRIAGEM DIRETA PRO WHATSAPP -->
+      <section id="atendimentos" class="secao">
+        <div class="container">
+          <div class="secao-header">
+            <span class="eyebrow">Atendimentos e atividades</span>
+            <h2>Do que você precisa hoje?</h2>
+            <p>
+              Filtre por área ou clique diretamente no serviço desejado para
+              abrir o WhatsApp com a mensagem pronta.
+            </p>
+          </div>
+
+          <div
+            class="filtros"
+            id="filtros-servicos"
+            role="tablist"
+            aria-label="Filtrar serviços por categoria"
+          >
+            <button class="filtro-btn ativo" data-categoria="todos">
+              Todos
+            </button>
+            <button class="filtro-btn" data-categoria="saude">
+              Saúde e Bem-estar
+            </button>
+            <button class="filtro-btn" data-categoria="direitos">
+              Direitos e Apoio
+            </button>
+            <button class="filtro-btn" data-categoria="cursos">
+              Cursos e Cultura
+            </button>
+            <button class="filtro-btn" data-categoria="emprego">Emprego</button>
+          </div>
+
+          <!-- Cards renderizados via js/ajudai.js -->
+          <div class="servicos-grid" id="servicos-grid"></div>
+
+          <!-- Barra de agendamento dinâmico -->
+          <div class="whats-box" id="whats-box">
+            <div class="whats-box-info">
+              <small>Mensagem selecionada</small>
+              <p id="whats-preview">
+                Escolha um atendimento acima ou fale diretamente com nossa
+                equipe.
+              </p>
+            </div>
+            <a
+              id="whats-cta"
+              href="https://wa.me/5531992868653?text=Ol%C3%A1!%20Gostaria%20de%20informações%20sobre%20o%20Projeto%20Ajudai."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-whats"
+            >
+              Chamar no WhatsApp
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. COMO AJUDAR + SOBRE O PROJETO -->
+      <section id="ajudar" class="secao secao-alt">
+        <div class="container dois-blocos">
+          <div class="card-ajudar">
+            <span class="eyebrow">Faça parte</span>
+            <h2>Pequenos gestos transformam histórias</h2>
+            <p>
+              O Projeto Ajudai cresce com a colaboração da comunidade. Você pode
+              participar de três formas simples:
+            </p>
+
+            <ul class="lista-ajuda">
+              <li>
+                <strong>Doações:</strong> alimentos, móveis em bom estado,
+                cadeiras de rodas e itens úteis para famílias atendidas.
+              </li>
+              <li>
+                <strong>Voluntariado:</strong> doe seu tempo, conhecimento ou
+                serviço profissional nas ações do projeto.
+              </li>
+              <li>
+                <strong>Divulgação:</strong> compartilhe os atendimentos e vagas
+                de emprego com quem está precisando.
+              </li>
+            </ul>
+
+            <a
+              href="https://wa.me/5531992868653?text=Ol%C3%A1!%20Quero%20saber%20como%20posso%20doar%20ou%20ser%20volunt%C3%A1rio%20no%20Projeto%20Ajudai."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-primario"
+            >
+              Quero doar ou ser voluntário
+            </a>
+          </div>
+
+          <div class="card-sobre" id="sobre">
+            <img
+              src="/img/fotos/Jose_Quemsou.webp"
+              alt="José Ferreira"
+              class="sobre-foto"
+              loading="lazy"
+            />
+            <span class="eyebrow">Quem fundou</span>
+            <h2>Projeto Ajudai &amp; José Ferreira</h2>
+            <p>
+              Nascido e criado no bairro Pindorama, José Ferreira fundou o
+              Instituto José Ferreira — Projeto Ajudai para aproximar serviços
+              essenciais, capacitação e oportunidades das famílias de Belo
+              Horizonte.
+            </p>
+            <p>
+              Pelo impacto social na comunidade, o projeto foi homenageado com o
+              <strong>Grande Colar da Câmara Municipal de Belo Horizonte</strong>.
+            </p>
+            <a href="/pages/Jose-Ferreira/" class="link-inline">
+              Conhecer a história completa →
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. CONTATO E LOCALIZAÇÃO -->
+      <section id="contato" class="contato-secao">
+        <div class="container contato-grid">
+          <div class="contato-texto">
+            <span class="eyebrow eyebrow-claro">Venha conhecer de perto</span>
+            <h2>A porta está aberta na Rua Aimara, 43</h2>
+            <p>
+              Chame no WhatsApp para verificar horários e disponibilidade ou
+              passe na nossa sede no bairro Pindorama.
+            </p>
+            <div class="hero-acoes">
+              <a
+                href="https://wa.me/5531992868653?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20um%20atendimento%20no%20Projeto%20Ajudai."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-whats"
+              >
+                Agendar atendimento
+              </a>
+              <a
+                href="https://www.google.com/maps/search/?api=1&query=Rua+Aimara,+43+-+Pindorama,+Belo+Horizonte+-+MG"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-outline"
+              >
+                Abrir no Google Maps
+              </a>
+            </div>
+          </div>
+
+          <div class="contato-cards">
+            <a
+              href="https://wa.me/5531992868653"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="canal-card"
+            >
+              <div>
+                <strong>Agendamentos (WhatsApp)</strong>
+                <span>(31) 99286-8653</span>
+              </div>
+              <span class="canal-tag tag-verde">Chamar</span>
+            </a>
+
+            <a
+              href="https://www.instagram.com/projeto_ajudai/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="canal-card"
+            >
+              <div>
+                <strong>Instagram Oficial</strong>
+                <span>@projeto_ajudai</span>
+              </div>
+              <span class="canal-tag">Seguir</span>
+            </a>
+
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=Rua+Aimara,+43+-+Pindorama,+Belo+Horizonte+-+MG"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="canal-card"
+            >
+              <div>
+                <strong>Endereço</strong>
+                <span>Rua Aimara, 43 — Pindorama, BH/MG</span>
+              </div>
+              <span class="canal-tag">Mapa</span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="rodape-simples">
+      <div class="container rodape-inner">
+        <p>© 2026 Projeto Ajudai — Instituto José Ferreira. Pindorama, BH/MG.</p>
+        <div class="rodape-links">
+          <a href="/index.html">Site do Vereador</a>
+          <a href="/pages/Politica-Privacidade/">Política de Privacidade</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Banner LGPD padrão do site -->
+    <div id="cookie-banner" class="cookie-banner">
+      <div class="cookie-text">
+        Este site utiliza cookies para garantir a melhor experiência e fins
+        estatísticos (Google Analytics). Ao continuar navegando, você concorda
+        com nossa
+        <a href="/pages/Politica-Privacidade/" target="_blank"
+          >Política de Privacidade</a
+        >.
+      </div>
+      <button id="accept-cookies" class="btn-cookie">Entendi e Aceito</button>
+    </div>
+
+    <script src="/js/cookies.js"></script>
+    <script src="/js/ajudai.js"></script>
+  </body>
+</html>
